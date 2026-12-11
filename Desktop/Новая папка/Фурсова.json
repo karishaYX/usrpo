@@ -1,0 +1,152 @@
+[
+    {
+        "id": 1,
+        "name": "Сухой корм для собак",
+        "price": 4500,
+        "discount": false,
+        "count product": 15,
+        "tags": [
+            "корм",
+            "для собак"
+        ],
+        "manufacturer": {
+            "name": "Eukanuba",
+            "country": "Russia"
+        }
+    },
+    {
+        "id": 2,
+        "name": "Корм для кошек",
+        "price": 3200,
+        "discount": true,
+        "count product": null,
+        "tags": [
+            "корм",
+            "для кошек"
+        ],
+        "manufacturer": {
+            "name": "Royal Canin",
+            "country": "France"
+        }
+    },
+    {
+        "id": 3,
+        "name": "Зимняя куртка для собак",
+        "price": 2500,
+        "discount": true,
+        "count product": 8,
+        "tags": [
+            "одежда",
+            "для собак"
+        ],
+        "manufacturer": {
+            "name": "PetFashion",
+            "country": "Russia"
+        }
+    },
+    {
+        "id": 4,
+        "name": "Игрушка-кость резиновая",
+        "price": 450,
+        "discount": false,
+        "count product": 50,
+        "tags": [
+            "игрушки",
+            "для собак"
+        ],
+        "manufacturer": {
+            "name": "Kong",
+            "country": "USA"
+        }
+    },
+    {
+        "id": 5,
+        "name": "Дразнилка с перьями для кошек",
+        "price": 300,
+        "discount": false,
+        "count product": null,
+        "tags": [
+            "игрушки",
+            "для кошек"
+        ],
+        "manufacturer": {
+            "name": "Triol",
+            "country": "Russia"
+        }
+    },
+    {
+        "id": 6,
+        "name": "Рулетка-поводок 5 метров",
+        "price": 1200,
+        "discount": true,
+        "count product": 25,
+        "tags": [
+            "аксессуары",
+            "прогулки"
+        ],
+        "manufacturer": {
+            "name": "Flexi",
+            "country": "Germany"
+        }
+    },
+    {
+        "id": 7,
+        "name": "Влажный корм Brit для котят",
+        "price": 80,
+        "discount": false,
+        "count product": 100,
+        "tags": [
+            "корм",
+            "для кошек"
+        ],
+        "manufacturer": {
+            "name": "Brit",
+            "country": "Czech"
+        }
+    },
+    {
+        "id": 8,
+        "name": "Клетка для хомяка",
+        "price": 3500,
+        "discount": false,
+        "count product": 5,
+        "tags": [
+            "клетки",
+            "для грызунов"
+        ],
+        "manufacturer": {
+            "name": "Ferplast",
+            "country": "Italy"
+        }
+    },
+    {
+        "id": 9,
+        "name": "Наполнитель для кошачьего туалета",
+        "price": 800,
+        "discount": true,
+        "count product": null,
+        "tags": [
+            "гигиена",
+            "для кошек"
+        ],
+        "manufacturer": {
+            "name": "Cat Step",
+            "country": "Russia"
+        }
+    },
+    {
+        "id": 10,
+        "name": "Лакомство для чистки зубов",
+        "price": 350,
+        "discount": false,
+        "count product": 40,
+        "tags": [
+            "лакомства",
+            "для собак"
+        ],
+        "manufacturer": {
+            "name": "Abba",
+            "country": "Russia"
+        }
+    }
+]
