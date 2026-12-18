@@ -1,44 +1,118 @@
-from fastapi import FastAPI, HTTPException
-from pathlib import Path
+from fastapi import FastAPI, HTTPException, Response, status
 import json
+from pathlib import Path
+from pydantic import BaseModel
+from models import Manufacturer, ProductCreate, ProductUpdate
 
-app = FastAPI(title="API Зоомагазина")
+app = FastAPI()
 
 BASE_DIR = Path(__file__).resolve().parent
-DATA_FILE = BASE_DIR / "Фурсова.json" 
+PRODUCTS_FILE = BASE_DIR / "Фурсова.json"
 
 def load_products():
-    with open(DATA_FILE, "r", encoding="utf-8") as file:
+    with PRODUCTS_FILE.open("r", encoding="utf-8") as file:
         return json.load(file)
 
+def save_products(products):
+    with PRODUCTS_FILE.open("w", encoding="utf-8") as file:
+        json.dump(
+            products,
+            file,
+            ensure_ascii=False,
+            indent=4)
 
 @app.get("/")
-def read_root():
-    return {"message": "Сервер Зоомагазина успешно работает!"}
+def home():
+    return {"message": "Сервер работает"}
 
 @app.get("/products")
-def get_all_products():
-    products = load_products()
-    return products
+def get_products():
+    return load_products()
 
 @app.get("/products/search")
-def search_products(name: str = None, max_price: int = None):
-    products = load_products()
-    result = products
-    
-    if name:
-        result = [p for p in result if name.lower() in p.get("name", "").lower()]
-    
-    if max_price:
-        result = [p for p in result if p.get("price", 0) <= max_price]
-        
+def search_products(q: str):
+    result = []
+    for product in load_products():
+        if q.lower() in product["name"].lower():
+            result.append(product)
     return result
 
-@app.get("/products/{product_id}")
-def get_product_by_id(product_id: int):
+@app.get("/products/{id}")
+def get_productsID(id: int):
     products = load_products()
+
     for product in products:
-        if product.get("id") == product_id:
+        if product["id"] == id:
             return product
 
-    raise HTTPException(status_code=404, detail="Товар с таким ID не найден")
+    raise HTTPException(
+        status_code=404,
+        detail="Товар не найден")
+
+@app.post("/products", status_code=status.HTTP_201_CREATED)
+def create_product(product: ProductCreate):
+    products = load_products()
+
+    new_id = max(
+        (item["id"] for item in products),
+        default=0
+    ) + 1
+
+    new_product = {
+        "id": new_id,
+        **product.model_dump()
+    }
+
+    products.append(new_product)
+    save_products(products)
+    return new_product
+
+@app.put("/products/{product_id}")
+def replace_product(product_id: int, product: ProductCreate):
+    products = load_products()
+
+    for index, item in enumerate(products):
+        if item["id"] == product_id:
+            new_product = {
+                "id": product_id,
+                **product.model_dump()
+            }
+            products[index] = new_product
+            save_products(products)
+            return new_product
+
+    raise HTTPException(
+        status_code=404,
+        detail="Товар не найден")
+
+@app.patch("/products/{product_id}")
+def update_product(product_id: int, product: ProductUpdate):
+    products = load_products()
+    update_data = product.model_dump(exclude_unset=True)
+
+    for index, item in enumerate(products):
+        if item["id"] == product_id:
+            updated_item = {**item, **update_data}
+            products[index] = updated_item
+            save_products(products)
+            return updated_item
+
+    raise HTTPException(
+        status_code=404,
+        detail="Товар не найден")
+
+@app.delete("/products/{product_id}", status_code=status.HTTP_204_NO_CONTENT)
+def delete_product(product_id: int):
+    products = load_products()
+
+    for index, item in enumerate(products):
+        if item["id"] == product_id:
+            products.pop(index)
+            save_products(products)
+            return Response(
+                status_code=status.HTTP_204_NO_CONTENT
+            )
+
+    raise HTTPException(
+        status_code=404,
+        detail="Товар не найден")

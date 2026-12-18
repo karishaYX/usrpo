@@ -1,48 +1,30 @@
 [
     {
         "id": 1,
-        "name": "Сухой корм для собак",
-        "price": 4500,
+        "name": "string",
+        "price": 0.0,
         "discount": false,
-        "count product": 15,
-        "tags": [
-            "корм",
-            "для собак"
-        ],
+        "count_product": 0,
+        "tags": [],
         "manufacturer": {
-            "name": "Eukanuba",
-            "country": "Russia"
-        }
-    },
-    {
-        "id": 2,
-        "name": "Корм для кошек",
-        "price": 3200,
-        "discount": true,
-        "count product": null,
-        "tags": [
-            "корм",
-            "для кошек"
-        ],
-        "manufacturer": {
-            "name": "Royal Canin",
-            "country": "France"
+            "name": "string",
+            "country": "string"
         }
     },
     {
         "id": 3,
-        "name": "Зимняя куртка для собак",
-        "price": 2500,
+        "name": "string",
+        "price": 0.0,
         "discount": true,
         "count product": 8,
         "tags": [
-            "одежда",
-            "для собак"
+            "string"
         ],
         "manufacturer": {
-            "name": "PetFashion",
-            "country": "Russia"
-        }
+            "name": "string",
+            "country": "string"
+        },
+        "count_product": 0
     },
     {
         "id": 4,
@@ -147,6 +129,18 @@
         "manufacturer": {
             "name": "Abba",
             "country": "Russia"
+        }
+    },
+    {
+        "id": 11,
+        "name": "string",
+        "price": 0.0,
+        "discount": false,
+        "count_product": 0,
+        "tags": [],
+        "manufacturer": {
+            "name": "string",
+            "country": "string"
         }
     }
 ]
